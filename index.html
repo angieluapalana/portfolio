@@ -1201,29 +1201,6 @@
     box-shadow: 0 26px 46px -26px rgba(var(--shadow), 0.5);
   }
 
-  /* 6. Holo card — email marketing */
-  .holo { transition: transform .18s ease-out; }
-  .holo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: 4;
-    background:
-      linear-gradient(110deg, transparent 18%,
-        rgba(255,255,255,0.45) 42%,
-        rgba(120,170,255,0.30) 49%,
-        rgba(255,150,210,0.26) 56%,
-        transparent 82%);
-    background-size: 240% 240%;
-    background-position: var(--holo-x, 50%) var(--holo-y, 50%);
-    mix-blend-mode: screen;
-    opacity: 0;
-    transition: opacity .3s ease;
-  }
-  .holo:hover::after { opacity: 1; }
-
   /* 7. Lanyard — about photo */
   .lanyard {
     display: flex;
@@ -1321,7 +1298,6 @@
     .lanyard-card { animation: none !important; }
     .logo-loop { -webkit-mask-image: none; mask-image: none; }
     .logo-track { flex-wrap: wrap; width: auto; }
-    .holo::after { display: none; }
   }
 
 </style>
@@ -1485,7 +1461,7 @@
       <p class="measure">A closer look at what's shipped recently — the <span class="hl-soft">brief, the process, and the turnaround</span> behind each build.</p>
     </div>
     <div class="work-grid">
-      <div class="card work-card holo">
+      <div class="card work-card">
         <div class="work-thumb media-frame">
           <!-- Google Drive embed. To swap later, replace this iframe with your own
                <img> or <video src="..." autoplay muted loop playsinline> -->
@@ -1505,7 +1481,7 @@
           </div></div>
         </div>
       </div>
-      <div class="card work-card holo">
+      <div class="card work-card">
         <div class="work-thumb media-frame">
           <!-- Canva embed (Goodlife with Lindsay deck). Swap with your own <img>/<video> anytime. -->
           <button class="zoom-btn" type="button" data-preview="https://www.canva.com/design/DAGp9PuJxBw/PJr_ZOo_1uxEv6KVQTIEZA/view?embed" aria-label="Expand media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></button>
@@ -1524,7 +1500,7 @@
           </div></div>
         </div>
       </div>
-      <div class="card work-card holo">
+      <div class="card work-card">
         <div class="work-thumb-pair">
           <div class="media-slot portrait media-frame">
             <!-- Google Drive embed (Email marketing — slot 1). Swap with your own <img>/<video> anytime. -->
@@ -1550,7 +1526,7 @@
           </div></div>
         </div>
       </div>
-      <div class="card work-card holo">
+      <div class="card work-card">
         <div class="work-thumb-pair">
           <div class="media-slot portrait media-frame">
             <!-- Google Drive embed (Social content — slot 1). Swap with your own <img>/<video> anytime. -->
@@ -1653,8 +1629,8 @@
         <cite><b>Ivy D.</b><br>Owner, Baday's Grill House</cite>
       </div>
       <div class="testi-card">
-        <blockquote>Anj's exceptional ability to transform complex ideas into visually striking presentations has been crucial to our project's success. Her expertise impressed stakeholders and drove our project to completion.</blockquote>
-        <cite><b>Vincent J.</b><br>Project Manager</cite>
+        <blockquote>I have worked with Anj for over two years. She is highly skilled, communicative, and fun to work with. Anj works to know your business so she can prioritize tasks and anticipate needs. I love working with her so much I have referred her to other business owners who have also been thrilled with her work. If you are considering hiring any type of business manager or support role, you need to talk with Anj. You will be so glad you did!</blockquote>
+        <cite><b>Lindsay Schilaty</b><br>Owner, Goodlife with Lindsay</cite>
       </div>
     </div>
   </section>
@@ -1958,21 +1934,6 @@
       document.addEventListener('click', function (e) {
         if (e.target.closest('button, .cta-btn')) burst(e.clientX, e.clientY);
       }, true);
-    }
-
-    /* 6. Holo card — pointer tilt + sheen on the work cards */
-    if (!reduced) {
-      Array.prototype.forEach.call(document.querySelectorAll('.holo'), function (holo) {
-        holo.addEventListener('pointermove', function (e) {
-          var r = holo.getBoundingClientRect();
-          var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-          var rx = (py - 0.5) * -7, ry = (px - 0.5) * 7;
-          holo.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
-          holo.style.setProperty('--holo-x', (px * 100) + '%');
-          holo.style.setProperty('--holo-y', (py * 100) + '%');
-        });
-        holo.addEventListener('pointerleave', function () { holo.style.transform = ''; });
-      });
     }
 
     /* 7. Lanyard — drag to swing, damped spring back */
